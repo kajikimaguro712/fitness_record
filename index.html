@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>6ヶ月減量プログラム｜82kg → 75kg</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','Hiragino Sans','Meiryo',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.7;min-height:100vh}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.hero{text-align:center;padding:40px 16px 28px;background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:2px solid #334155}
+.hero h1{font-size:1.8rem;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{color:#94a3b8;margin-top:4px;font-size:.95rem}
+.wr{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.wb{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 24px;text-align:center}
+.wb .l{font-size:.75rem;color:#64748b}.wb .v{font-size:2rem;font-weight:700}.wb .u{font-size:.85rem;color:#94a3b8}
+.wb.g{border-color:#38bdf8}.wb.g .v{color:#38bdf8}
+.ar{font-size:1.6rem;color:#38bdf8}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;margin:20px 0 0;flex-wrap:wrap}
+.tb{background:#1e293b;border:1px solid #334155;color:#94a3b8;padding:9px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-size:.85rem;font-weight:600;transition:.2s;white-space:nowrap}
+.tb:hover{background:#253349}.tb.on{background:#334155;color:#38bdf8;border-bottom-color:#334155}
+.tc{display:none;background:#1e293b;border:1px solid #334155;border-radius:0 8px 8px 8px;padding:20px}
+.tc.on{display:block}
+
+/* Card */
+.cd{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:18px;margin:14px 0}
+.cd h3{color:#f8fafc;margin-bottom:8px;font-size:1rem}
+
+/* Progress */
+.pb-bg{background:#334155;border-radius:10px;height:20px;overflow:hidden}
+.pb-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#38bdf8,#818cf8);transition:width .8s}
+.pb-labels{display:flex;justify-content:space-between;margin-top:5px;font-size:.8rem;color:#64748b}
+
+/* Form */
+.fr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.fr label{color:#94a3b8;font-size:.85rem}
+input[type="number"],input[type="date"],select{background:#0f172a;border:1px solid #475569;border-radius:7px;color:#f8fafc;padding:7px 10px;font-size:.9rem}
+input[type="number"]{width:90px}input[type="date"]{width:150px}
+select{padding:7px 8px}
+.btn{border:none;border-radius:7px;padding:8px 18px;font-weight:600;cursor:pointer;font-size:.85rem;transition:.15s}
+.btn-p{background:#38bdf8;color:#0f172a}.btn-p:hover{background:#7dd3fc}
+.btn-d{background:#ef444430;color:#ef4444;border:1px solid #ef444450}.btn-d:hover{background:#ef444450}
+.btn-s{padding:5px 12px;font-size:.78rem}
+.btn-g{background:#334155;color:#94a3b8}.btn-g:hover{background:#475569}
+
+/* Stats */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.sc{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;text-align:center}
+.sc .sv{font-size:1.6rem;font-weight:700;color:#38bdf8}.sc .sl{font-size:.75rem;color:#64748b;margin-top:3px}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0}
+.tbl th{background:#334155;padding:8px;text-align:left;color:#94a3b8;font-weight:600}
+.tbl td{padding:8px;border-bottom:1px solid #1e293b80}
+
+/* Calendar */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-nav button{background:#334155;color:#94a3b8;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:.85rem}
+.cal-nav button:hover{background:#475569}
+.cal-nav span{color:#f8fafc;font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-hd{text-align:center;font-size:.75rem;color:#64748b;padding:4px}
+.cal-cell{background:#0f172a;border:1px solid #33415580;border-radius:6px;min-height:70px;padding:4px;font-size:.72rem;position:relative;cursor:pointer;transition:.15s}
+.cal-cell:hover{border-color:#38bdf8}
+.cal-cell.today{border-color:#38bdf8;border-width:2px}
+.cal-cell.outside{opacity:.25;pointer-events:none}
+.cal-cell .day-num{font-weight:600;color:#94a3b8;font-size:.8rem}
+.cal-cell .icons{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.cal-cell .icons span{font-size:.7rem}
+.cal-cell .weight-tag{font-size:.65rem;color:#38bdf8;margin-top:1px}
+
+/* Habit buttons */
+.habit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:10px 0}
+.habit-btn{background:#0f172a;border:2px solid #334155;border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:.2s;user-select:none}
+.habit-btn:hover{border-color:#475569}
+.habit-btn.on{border-color:#22c55e;background:#22c55e15}
+.habit-btn.bad.on{border-color:#ef4444;background:#ef444415}
+.habit-btn .hi{font-size:1.3rem}.habit-btn .hl{font-size:.8rem;color:#94a3b8;margin-top:4px}
+
+/* Tip / Advice */
+.tip{background:#38bdf810;border-left:3px solid #38bdf8;padding:12px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.85rem;color:#94a3b8}
+.tip b{color:#38bdf8}
+.advice-box{background:#f59e0b10;border-left:3px solid #f59e0b;padding:12px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.85rem;color:#94a3b8}
+.advice-box b{color:#f59e0b}
+
+/* Week grid */
+.wg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+.dc{background:#0f172a;border:1px solid #334155;border-radius:7px;padding:8px 4px;text-align:center;font-size:.8rem}
+.dc .dn{color:#38bdf8;font-weight:600;margin-bottom:3px}.dc.rest{opacity:.4}.dc.rest .dn{color:#64748b}
+
+/* Accordion */
+.acc-h{padding:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#0f172a;border:1px solid #334155;border-radius:7px;margin-top:6px;user-select:none}
+.acc-h:hover{background:#1a2744}.acc-h h4{font-size:.9rem}
+.acc-t{color:#38bdf8;transition:transform .3s}
+.acc-b{display:none;padding:12px;background:#0f172a80;border:1px solid #33415580;border-top:0;border-radius:0 0 7px 7px;font-size:.85rem}
+.acc-b.open{display:block}
+
+/* Phase tag */
+.ptag{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.76rem;margin-bottom:10px}
+.ptag.green{background:#22c55e20;color:#22c55e}.ptag.orange{background:#f59e0b20;color:#f59e0b}.ptag.purple{background:#818cf820;color:#818cf8}
+
+/* Rules grid */
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0}
+.rc{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:12px}
+.rc .icon{font-size:1.3rem;margin-bottom:4px}.rc h4{font-size:.88rem;margin-bottom:3px}.rc p{font-size:.8rem;color:#64748b}
+
+.chart-wrap{position:relative;height:280px;margin:8px 0}
+footer{text-align:center;padding:30px 16px;color:#475569;font-size:.8rem}
+
+@media(max-width:640px){
+  .hero h1{font-size:1.3rem}.wb .v{font-size:1.5rem}
+  .sg{grid-template-columns:repeat(2,1fr)}
+  .cal-cell{min-height:54px;font-size:.65rem}
+  .habit-grid{grid-template-columns:repeat(2,1fr)}
+  .tb{padding:7px 10px;font-size:.78rem}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>6ヶ月 減量プログラム</h1>
+  <p class="sub">2026/04/06 → 2026/10/30 ｜ 自宅20分 × 継続最優先</p>
+  <div class="wr">
+    <div class="wb"><div class="l">START</div><div class="v">82<span class="u">kg</span></div></div>
+    <div class="ar">→</div>
+    <div class="wb g"><div class="l">GOAL</div><div class="v">75<span class="u">kg</span></div></div>
+  </div>
+</div>
+
+<div class="container">
+<div class="tabs">
+  <div class="tb on" onclick="switchTab('tracker',this)">📊 トラッキング</div>
+  <div class="tb" onclick="switchTab('calendar',this)">📅 カレンダー</div>
+  <div class="tb" onclick="switchTab('phase1',this)">🟢 Phase1</div>
+  <div class="tb" onclick="switchTab('phase2',this)">🟡 Phase2</div>
+  <div class="tb" onclick="switchTab('phase3',this)">🟣 Phase3</div>
+  <div class="tb" onclick="switchTab('tips',this)">💡 コツ</div>
+</div>
+
+<!-- ===== TRACKER ===== -->
+<div id="tab-tracker" class="tc on">
+  <div class="sg" id="statsGrid">
+    <div class="sc"><div class="sv" id="stCur">82.0</div><div class="sl">現在 (kg)</div></div>
+    <div class="sc"><div class="sv" id="stLost">0.0</div><div class="sl">減量 (kg)</div></div>
+    <div class="sc"><div class="sv" id="stPct">0%</div><div class="sl">達成率</div></div>
+    <div class="sc"><div class="sv" id="stWaist">-</div><div class="sl">腹囲 (cm)</div></div>
+    <div class="sc"><div class="sv" id="stWk">0</div><div class="sl">運動回数</div></div>
+    <div class="sc"><div class="sv" id="stStrk">0</div><div class="sl">連続週</div></div>
+  </div>
+
+  <div class="cd">
+    <h3>🎯 進捗</h3>
+    <div class="pb-bg"><div class="pb-fill" id="progBar" style="width:0%"></div></div>
+    <div class="pb-labels"><span>82kg</span><span id="progTxt">0%</span><span>75kg</span></div>
+  </div>
+
+  <!-- 動的アドバイス -->
+  <div id="adviceBox"></div>
+
+  <!-- 今日の記録 -->
+  <div class="cd">
+    <h3>📝 今日の記録</h3>
+    <div class="fr">
+      <label>日付</label><input type="date" id="logDate">
+    </div>
+    <div class="fr">
+      <label>体重</label><input type="number" id="logWt" step="0.1" placeholder="kg">
+      <label>腹囲</label><input type="number" id="logWs" step="0.1" placeholder="cm">
+    </div>
+
+    <h4 style="margin-top:14px;font-size:.9rem;color:#94a3b8">生活習慣チェック</h4>
+    <div class="habit-grid" id="habitGrid">
+      <div class="habit-btn" data-key="workout" onclick="toggleHabit(this)"><div class="hi">🏋️</div><div class="hl">運動した</div></div>
+      <div class="habit-btn" data-key="light_dinner" onclick="toggleHabit(this)"><div class="hi">🥗</div><div class="hl">夜軽めにした</div></div>
+      <div class="habit-btn bad" data-key="alcohol" onclick="toggleHabit(this)"><div class="hi">🍺</div><div class="hl">お酒飲んだ</div></div>
+      <div class="habit-btn bad" data-key="junk" onclick="toggleHabit(this)"><div class="hi">🍔</div><div class="hl">ジャンク食べた</div></div>
+      <div class="habit-btn" data-key="water" onclick="toggleHabit(this)"><div class="hi">💧</div><div class="hl">水2L飲んだ</div></div>
+      <div class="habit-btn" data-key="sleep" onclick="toggleHabit(this)"><div class="hi">😴</div><div class="hl">7h以上寝た</div></div>
+    </div>
+
+    <div class="fr">
+      <label>メニュー</label>
+      <select id="wkMenu">
+        <option value="">なし</option>
+        <option value="A">A: 下半身</option>
+        <option value="B">B: 上半身+体幹</option>
+        <option value="C">C: 有酸素/HIIT</option>
+        <option value="walk">散歩</option>
+      </select>
+      <label>時間</label><input type="number" id="wkMin" placeholder="分" style="width:65px">
+    </div>
+    <div class="fr">
+      <label>メモ</label><input type="text" id="wkNote" placeholder="一言メモ" style="width:100%;max-width:400px;background:#0f172a;border:1px solid #475569;border-radius:7px;color:#f8fafc;padding:7px 10px;font-size:.9rem">
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn btn-p" onclick="saveDay()">💾 記録する</button>
+    </div>
+  </div>
+
+  <!-- グラフ -->
+  <div class="cd"><h3>📈 体重推移</h3><div class="chart-wrap"><canvas id="wtChart"></canvas></div></div>
+  <div class="cd"><h3>📏 腹囲推移</h3><div class="chart-wrap"><canvas id="wsChart"></canvas></div></div>
+  <div class="cd"><h3>📊 習慣スコア（週別）</h3><div class="chart-wrap"><canvas id="habitChart"></canvas></div></div>
+
+  <!-- 履歴 -->
+  <div class="cd">
+    <h3>📋 記録履歴</h3>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <button class="btn btn-s btn-p" onclick="showLog('body')" id="ltBody">体重・腹囲</button>
+      <button class="btn btn-s btn-g" onclick="showLog('habit')" id="ltHabit">生活習慣</button>
+      <button class="btn btn-s btn-g" onclick="showLog('workout')" id="ltWk">トレーニング</button>
+    </div>
+    <div id="logBody"></div><div id="logHabit" style="display:none"></div><div id="logWk" style="display:none"></div>
+  </div>
+
+  <div class="cd" style="text-align:center">
+    <button class="btn btn-s btn-g" onclick="exportData()" style="margin:3px">📥 書き出し</button>
+    <button class="btn btn-s btn-g" onclick="document.getElementById('impF').click()" style="margin:3px">📤 読み込み</button>
+    <input type="file" id="impF" accept=".json" style="display:none" onchange="importData(event)">
+    <button class="btn btn-s btn-d" onclick="clearAll()" style="margin:3px">🗑️ 全削除</button>
+  </div>
+</div>
+
+<!-- ===== CALENDAR ===== -->
+<div id="tab-calendar" class="tc">
+  <div class="cd">
+    <h3>📅 カレンダー</h3>
+    <div class="cal-nav">
+      <button onclick="calMove(-1)">◀ 前月</button>
+      <span id="calTitle"></span>
+      <button onclick="calMove(1)">次月 ▶</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div style="margin-top:10px;font-size:.75rem;color:#64748b">
+      🏋️運動 🥗夜軽め 🍺酒 🍔ジャンク 💧水 😴睡眠 ― タップで詳細
+    </div>
+  </div>
+  <!-- カレンダーから選んだ日の詳細 -->
+  <div class="cd" id="calDetail" style="display:none">
+    <h3 id="calDetailTitle"></h3>
+    <div id="calDetailBody"></div>
+  </div>
+  <!-- 月間サマリー -->
+  <div class="cd">
+    <h3>📊 月間サマリー</h3>
+    <div id="monthSummary"></div>
+  </div>
+</div>
+
+<!-- ===== PHASE 1 ===== -->
+<div id="tab-phase1" class="tc">
+  <span class="ptag green">🟢 Phase 1：習慣づくり｜Month 1〜2｜82→80kg</span>
+  <p style="color:#94a3b8;margin:8px 0;font-size:.9rem">まずは「やる習慣」を作る。キツさゼロでOK。週2回できれば合格。</p>
+  <div class="cd">
+    <h3>📅 週間スケジュール</h3>
+    <div class="wg">
+      <div class="dc"><div class="dn">月</div>A 下半身</div>
+      <div class="dc rest"><div class="dn">火</div>休み</div>
+      <div class="dc"><div class="dn">水</div>B 上半身</div>
+      <div class="dc rest"><div class="dn">木</div>休み</div>
+      <div class="dc"><div class="dn">金</div>A or 散歩</div>
+      <div class="dc rest"><div class="dn">土</div>休み🍺</div>
+      <div class="dc rest"><div class="dn">日</div>休み</div>
+    </div>
+  </div>
+  <div class="cd">
+    <h3>🦵 メニューA：下半身（約15分）</h3>
+    <table class="tbl"><tr><th>種目</th><th>回数</th><th>セット</th><th>休憩</th></tr>
+      <tr><td>🦵 スクワット（浅め）</td><td>10回</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🚶 ランジ（交互）</td><td>左右5回</td><td>2</td><td>30秒</td></tr>
+      <tr><td>🦶 カーフレイズ</td><td>15回</td><td>2</td><td>20秒</td></tr>
+      <tr><td>🏃 その場もも上げ</td><td>30秒</td><td>2</td><td>20秒</td></tr>
+    </table>
+    <div class="acc-h" onclick="toggleAcc(this)"><h4>📖 フォーム解説</h4><span class="acc-t">▼</span></div>
+    <div class="acc-b">
+      <p><b>スクワット</b>：椅子に座るイメージ。最初は本当に椅子に座る→立つでOK。膝がつま先より前に出すぎないように。</p>
+      <p style="margin-top:8px"><b>ランジ</b>：一歩前に出して膝を曲げる。ふらつくなら壁に手をつく。</p>
+      <p style="margin-top:8px"><b>カーフレイズ</b>：壁に手をついてつま先立ち→ゆっくり下ろす。</p>
+      <p style="margin-top:8px"><b>もも上げ</b>：走らなくていい。膝を腰の高さまで上げるだけ。</p>
+    </div>
+  </div>
+  <div class="cd">
+    <h3>💪 メニューB：上半身＋体幹（約15分）</h3>
+    <table class="tbl"><tr><th>種目</th><th>回数</th><th>セット</th><th>休憩</th></tr>
+      <tr><td>💪 膝つき腕立て</td><td>8回</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🧣 タオルローイング</td><td>10回</td><td>2</td><td>30秒</td></tr>
+      <tr><td>🧘 プランク（膝つきOK）</td><td>20秒</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🐛 デッドバグ</td><td>左右5回</td><td>2</td><td>20秒</td></tr>
+    </table>
+    <div class="acc-h" onclick="toggleAcc(this)"><h4>📖 フォーム解説</h4><span class="acc-t">▼</span></div>
+    <div class="acc-b">
+      <p><b>膝つき腕立て</b>：膝をついて腕立て。キツければ壁腕立てでOK。</p>
+      <p style="margin-top:8px"><b>タオルローイング</b>：ドアノブにタオルを巻いて体を引く。肩甲骨を寄せる意識。</p>
+      <p style="margin-top:8px"><b>プランク</b>：肘とつま先で体を支える。腰が反らないように。20秒キツければ15秒でOK。</p>
+      <p style="margin-top:8px"><b>デッドバグ</b>：仰向けで対角の手足をゆっくり伸ばす。腰を床につけたまま。</p>
+    </div>
+  </div>
+  <div class="tip"><b>💡 Phase 1のゴール：</b>「週2回やる」を8週間続けること。体重は月1kg減れば十分。</div>
+</div>
+
+<!-- ===== PHASE 2 ===== -->
+<div id="tab-phase2" class="tc">
+  <span class="ptag orange">🟡 Phase 2：負荷アップ｜Month 3〜4｜80→77kg</span>
+  <p style="color:#94a3b8;margin:8px 0;font-size:.9rem">習慣ができた。少しだけ負荷UP。週3回が基本。</p>
+  <div class="cd">
+    <h3>📅 週間スケジュール</h3>
+    <div class="wg">
+      <div class="dc"><div class="dn">月</div>A+ 下半身</div>
+      <div class="dc rest"><div class="dn">火</div>休み</div>
+      <div class="dc"><div class="dn">水</div>B+ 上半身</div>
+      <div class="dc rest"><div class="dn">木</div>休み</div>
+      <div class="dc"><div class="dn">金</div>C 有酸素</div>
+      <div class="dc rest"><div class="dn">土</div>休み🍺</div>
+      <div class="dc rest"><div class="dn">日</div>散歩</div>
+    </div>
+  </div>
+  <div class="cd">
+    <h3>🦵 メニューA+：下半身強化（約18分）</h3>
+    <table class="tbl"><tr><th>種目</th><th>回数</th><th>セット</th><th>休憩</th></tr>
+      <tr><td>🦵 スクワット（深め）</td><td>12回</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🚶 ランジ（交互）</td><td>左右8回</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🪑 ブルガリアンスクワット</td><td>左右5回</td><td>2</td><td>30秒</td></tr>
+      <tr><td>🏃 もも上げ（速め）</td><td>30秒</td><td>3</td><td>20秒</td></tr>
+    </table>
+    <div class="acc-h" onclick="toggleAcc(this)"><h4>📖 フォーム解説</h4><span class="acc-t">▼</span></div>
+    <div class="acc-b"><p><b>ブルガリアンスクワット</b>：椅子に片足の甲を乗せて片足スクワット。ふらつくなら壁に手をつく。</p></div>
+  </div>
+  <div class="cd">
+    <h3>💪 メニューB+：上半身強化（約18分）</h3>
+    <table class="tbl"><tr><th>種目</th><th>回数</th><th>セット</th><th>休憩</th></tr>
+      <tr><td>💪 腕立て伏せ（通常or膝つき）</td><td>10回</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🧣 タオルローイング</td><td>12回</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🧘 プランク</td><td>30秒</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🔄 サイドプランク</td><td>各20秒</td><td>2</td><td>20秒</td></tr>
+    </table>
+  </div>
+  <div class="cd">
+    <h3>🏃 メニューC：有酸素（約15分）</h3>
+    <table class="tbl"><tr><th>種目</th><th>時間</th><th>セット</th><th>休憩</th></tr>
+      <tr><td>🏃 その場ジョギング</td><td>2分</td><td>1</td><td>-</td></tr>
+      <tr><td>⚡ バーピー（ジャンプなし）</td><td>20秒</td><td>4</td><td>40秒</td></tr>
+      <tr><td>🦵 ジャンピングスクワット軽め</td><td>10回</td><td>2</td><td>30秒</td></tr>
+      <tr><td>🧘 ストレッチ</td><td>3分</td><td>1</td><td>-</td></tr>
+    </table>
+  </div>
+  <div class="tip"><b>💡 Phase 2のゴール：</b>週3回安定。鏡で腹回りの変化が見え始める時期。</div>
+</div>
+
+<!-- ===== PHASE 3 ===== -->
+<div id="tab-phase3" class="tc">
+  <span class="ptag purple">🟣 Phase 3：仕上げ｜Month 5〜6｜77→75kg</span>
+  <p style="color:#94a3b8;margin:8px 0;font-size:.9rem">HIIT導入で内臓脂肪を追い込む。でも無理しない。</p>
+  <div class="cd">
+    <h3>📅 週間スケジュール</h3>
+    <div class="wg">
+      <div class="dc"><div class="dn">月</div>A++ 下半身</div>
+      <div class="dc rest"><div class="dn">火</div>休み</div>
+      <div class="dc"><div class="dn">水</div>B++ 上半身</div>
+      <div class="dc"><div class="dn">木</div>C+ HIIT</div>
+      <div class="dc rest"><div class="dn">金</div>休み</div>
+      <div class="dc"><div class="dn">土</div>散歩</div>
+      <div class="dc rest"><div class="dn">日</div>休み🍺</div>
+    </div>
+  </div>
+  <div class="cd">
+    <h3>🦵 メニューA++：下半身＋負荷（約20分）</h3>
+    <table class="tbl"><tr><th>種目</th><th>回数</th><th>セット</th><th>休憩</th></tr>
+      <tr><td>🦵 スクワット（2Lペットボトル×2）</td><td>15回</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🚶 ウォーキングランジ</td><td>左右8回</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🪑 ブルガリアンスクワット</td><td>左右8回</td><td>2</td><td>30秒</td></tr>
+      <tr><td>🦶 片足カーフレイズ</td><td>各12回</td><td>2</td><td>20秒</td></tr>
+    </table>
+  </div>
+  <div class="cd">
+    <h3>💪 メニューB++：上半身＋体幹（約20分）</h3>
+    <table class="tbl"><tr><th>種目</th><th>回数</th><th>セット</th><th>休憩</th></tr>
+      <tr><td>💪 腕立て伏せ</td><td>12回</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🧣 タオルローイング（片手）</td><td>各10回</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🧘 プランク</td><td>40秒</td><td>3</td><td>30秒</td></tr>
+      <tr><td>🔄 マウンテンクライマー</td><td>左右10回</td><td>2</td><td>20秒</td></tr>
+    </table>
+  </div>
+  <div class="cd">
+    <h3>⚡ メニューC+：HIIT（約15分）</h3>
+    <table class="tbl"><tr><th>種目</th><th>時間</th><th>構成</th><th>休憩</th></tr>
+      <tr><td>⚡ もも上げダッシュ</td><td>20秒</td><td rowspan="2">×6周</td><td rowspan="2">各40秒</td></tr>
+      <tr><td>🚶 ゆっくり足踏み</td><td>40秒</td></tr>
+      <tr><td>⚡ バーピー</td><td>20秒</td><td rowspan="2">×4周</td><td rowspan="2">各40秒</td></tr>
+      <tr><td>🧘 休憩</td><td>40秒</td></tr>
+      <tr><td>🧘 クールダウン</td><td>3分</td><td>1</td><td>-</td></tr>
+    </table>
+    <div class="tip"><b>⚠️</b> 「全力」は自分の80%でOK。吐きそうなほどやる必要なし。</div>
+  </div>
+  <div class="cd">
+    <h3>📊 6ヶ月後の変化予測</h3>
+    <table class="tbl"><tr><th>指標</th><th>開始</th><th>6ヶ月後</th></tr>
+      <tr><td>体重</td><td>82kg</td><td>74〜76kg</td></tr>
+      <tr><td>腹囲</td><td>93cm</td><td>85〜88cm</td></tr>
+      <tr><td>BMI</td><td>27.4</td><td>24.8〜25.4</td></tr>
+      <tr><td>中性脂肪</td><td>-</td><td>15〜25%改善</td></tr>
+      <tr><td>体感</td><td>-</td><td>階段楽、ベルト穴1〜2個</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== TIPS ===== -->
+<div id="tab-tips" class="tc">
+  <div class="cd">
+    <h3>🧠 継続の心理テクニック</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="background:#38bdf8;color:#0f172a;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem">1</span><div><b style="color:#f8fafc">2分ルール</b><br>やる気ない日はスクワット10回だけ。始めれば大体続く。</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="background:#38bdf8;color:#0f172a;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem">2</span><div><b style="color:#f8fafc">数値で追う</b><br>体重と腹囲を週1記録。数字が動くとハマる。</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="background:#38bdf8;color:#0f172a;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem">3</span><div><b style="color:#f8fafc">Habit Stacking</b><br>「歯磨き後にスクワット」既存習慣にくっつける。</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="background:#38bdf8;color:#0f172a;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem">4</span><div><b style="color:#f8fafc">完璧主義を捨てる</b><br>週2できれば合格。3日坊主を10回やれば30日。</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="background:#38bdf8;color:#0f172a;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem">5</span><div><b style="color:#f8fafc">休む日を決める</b><br>「土日は絶対やらない」で平日が軽くなる。</div></div>
+    </div>
+  </div>
+  <div class="cd">
+    <h3>🍺 飲酒ルール（やめなくていい）</h3>
+    <div class="rg">
+      <div class="rc"><div class="icon">📅</div><h4>トレーニング日は飲まない</h4><p>筋合成が最大40%低下（Parr et al., 2014）</p></div>
+      <div class="rc"><div class="icon">🥃</div><h4>ビール→ハイボール</h4><p>糖質10g→0g。月1000kcal以上カット。</p></div>
+      <div class="rc"><div class="icon">📉</div><h4>週の飲酒を1回減らす</h4><p>禁酒不要。今より1回減らすだけ。</p></div>
+      <div class="rc"><div class="icon">🍗</div><h4>つまみはタンパク質</h4><p>枝豆、焼き鳥塩、刺身。締めラーメン減らす。</p></div>
+    </div>
+  </div>
+  <div class="cd">
+    <h3>🔬 科学的根拠</h3>
+    <ul style="list-style:none;padding:0;color:#94a3b8;font-size:.85rem">
+      <li style="padding:5px 0;border-bottom:1px solid #33415520">📄 内臓脂肪は運動で皮下脂肪より先に減る — Ohkawara et al., 2007</li>
+      <li style="padding:5px 0;border-bottom:1px solid #33415520">📄 HIITは内臓脂肪減少に最も効果的 — Wewege et al., 2017</li>
+      <li style="padding:5px 0;border-bottom:1px solid #33415520">📄 筋トレ＋有酸素で中性脂肪が有意に改善 — Kelley & Kelley, 2007</li>
+      <li style="padding:5px 0;border-bottom:1px solid #33415520">📄 飲酒後の筋合成が最大37%低下 — Parr et al., 2014</li>
+      <li style="padding:5px 0">📄 Habit Stacking — Clear, J. "Atomic Habits", 2018</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ===== CONFIG =====
+const SW=82, GW=75, START_DATE='2026-04-06', END_DATE='2026-10-30';
+const SK='fit6m_v2';
+const HABIT_KEYS=['workout','light_dinner','alcohol','junk','water','sleep'];
+const HABIT_ICONS={workout:'🏋️',light_dinner:'🥗',alcohol:'🍺',junk:'🍔',water:'💧',sleep:'😴'};
+const MENU_NAMES={A:'下半身',B:'上半身+体幹',C:'有酸素/HIIT',walk:'散歩'};
+
+// ===== DATA =====
+function ld(){try{return JSON.parse(localStorage.getItem(SK))||{days:{}};}catch{return{days:{}};}}
+function sv(d){localStorage.setItem(SK,JSON.stringify(d));}
+// day structure: { weight, waist, habits:[], menu, minutes, note }
+
+// ===== INIT =====
+let calMonth, calYear;
+document.addEventListener('DOMContentLoaded',()=>{
+  const t=new Date();
+  document.getElementById('logDate').value=t.toISOString().split('T')[0];
+  calMonth=t.getMonth(); calYear=t.getFullYear();
+  refreshAll();
+});
+
+// ===== TABS =====
+function switchTab(id,el){
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  el.classList.add('on');
+  if(id==='tracker')refreshAll();
+  if(id==='calendar'){renderCal();renderMonthSummary();}
+}
+
+// ===== ACCORDION =====
+function toggleAcc(el){const b=el.nextElementSibling;b.classList.toggle('open');el.querySelector('.acc-t').style.transform=b.classList.contains('open')?'rotate(180deg)':'';}
+
+// ===== HABITS =====
+function toggleHabit(el){el.classList.toggle('on');}
+function getSelectedHabits(){
+  const h=[];
+  document.querySelectorAll('#habitGrid .habit-btn.on').forEach(b=>h.push(b.dataset.key));
+  return h;
+}
+function resetHabitBtns(){document.querySelectorAll('#habitGrid .habit-btn').forEach(b=>b.classList.remove('on'));}
+
+// ===== SAVE DAY =====
+function saveDay(){
+  const date=document.getElementById('logDate').value;
+  if(!date){alert('日付を入力してください');return;}
+  if(date<START_DATE||date>END_DATE){alert('期間外です（2026/04/06〜2026/10/30）');return;}
+  const wt=parseFloat(document.getElementById('logWt').value);
+  const ws=parseFloat(document.getElementById('logWs').value);
+  const habits=getSelectedHabits();
+  const menu=document.getElementById('wkMenu').value;
+  const min=parseInt(document.getElementById('wkMin').value)||0;
+  const note=document.getElementById('wkNote').value.trim();
+  if(isNaN(wt)&&isNaN(ws)&&habits.length===0&&!menu){alert('何か1つは入力してください');return;}
+
+  const data=ld();
+  const existing=data.days[date]||{};
+  data.days[date]={
+    weight:isNaN(wt)?(existing.weight||null):wt,
+    waist:isNaN(ws)?(existing.waist||null):ws,
+    habits:habits.length>0?habits:(existing.habits||[]),
+    menu:menu||existing.menu||'',
+    minutes:min||existing.minutes||0,
+    note:note||existing.note||''
+  };
+  sv(data);
+  // reset form
+  document.getElementById('logWt').value='';
+  document.getElementById('logWs').value='';
+  document.getElementById('wkMenu').value='';
+  document.getElementById('wkMin').value='';
+  document.getElementById('wkNote').value='';
+  resetHabitBtns();
+  refreshAll();
+}
+
+// ===== REFRESH =====
+let wtC=null,wsC=null,hbC=null;
+function refreshAll(){
+  const data=ld();
+  updateStats(data);
+  updateAdvice(data);
+  renderWtChart(data);
+  renderWsChart(data);
+  renderHabitChart(data);
+  renderLogBody(data);
+  renderLogHabit(data);
+  renderLogWk(data);
+}
+</script>
+
+<script>
+// ===== STATS =====
+function getDaySorted(data){return Object.keys(data.days).sort();}
+function latestWeight(data){
+  const ds=getDaySorted(data).reverse();
+  for(const d of ds){if(data.days[d].weight)return data.days[d].weight;}
+  return SW;
+}
+function latestWaist(data){
+  const ds=getDaySorted(data).reverse();
+  for(const d of ds){if(data.days[d].waist)return data.days[d].waist;}
+  return null;
+}
+function countWorkouts(data){return Object.values(data.days).filter(d=>d.menu).length;}
+function calcStreak(data){
+  // 週2回以上の連続週数
+  const weeks={};
+  for(const[date,d] of Object.entries(data.days)){
+    if(!d.menu)continue;
+    const w=getWeekKey(date);
+    weeks[w]=(weeks[w]||0)+1;
+  }
+  const wks=Object.keys(weeks).sort().reverse();
+  let s=0;for(const w of wks){if(weeks[w]>=2)s++;else break;}
+  return s;
+}
+function getWeekKey(ds){
+  const d=new Date(ds);
+  const jan1=new Date(d.getFullYear(),0,1);
+  const days=Math.floor((d-jan1)/86400000);
+  const wn=Math.ceil((days+jan1.getDay()+1)/7);
+  return d.getFullYear()+'-W'+String(wn).padStart(2,'0');
+}
+
+function updateStats(data){
+  const cw=latestWeight(data);
+  const lost=SW-cw;
+  const pct=Math.max(0,Math.min(100,(lost/(SW-GW))*100));
+  const ws=latestWaist(data);
+  document.getElementById('stCur').textContent=cw.toFixed(1);
+  document.getElementById('stLost').textContent=lost.toFixed(1);
+  document.getElementById('stPct').textContent=Math.round(pct)+'%';
+  document.getElementById('stWaist').textContent=ws?ws.toFixed(1):'-';
+  document.getElementById('stWk').textContent=countWorkouts(data);
+  document.getElementById('stStrk').textContent=calcStreak(data);
+  document.getElementById('progBar').style.width=pct+'%';
+  document.getElementById('progTxt').textContent=Math.round(pct)+'%';
+}
+
+// ===== DYNAMIC ADVICE =====
+function updateAdvice(data){
+  const box=document.getElementById('adviceBox');
+  const days=getDaySorted(data);
+  const wLogs=days.filter(d=>data.days[d].weight!=null);
+  if(wLogs.length<2){
+    box.innerHTML='<div class="tip"><b>💡</b> 体重を2回以上記録すると、ペースに応じたアドバイスが表示されます。</div>';
+    return;
+  }
+  const first=data.days[wLogs[0]], last=data.days[wLogs[wLogs.length-1]];
+  const daysDiff=(new Date(wLogs[wLogs.length-1])-new Date(wLogs[0]))/86400000;
+  if(daysDiff<7){box.innerHTML='<div class="tip"><b>💡</b> 1週間以上のデータが溜まるとペース分析が始まります。</div>';return;}
+  const weeksDiff=daysDiff/7;
+  const totalLost=first.weight-last.weight;
+  const weeklyRate=totalLost/weeksDiff;
+  const currentPhase=getCurrentPhase(data);
+
+  // 目標ペース: 7kg / 30週 ≈ 0.23kg/week
+  const targetRate=0.23;
+  let html='';
+
+  if(weeklyRate>0.7){
+    // 速すぎる
+    html=`<div class="advice-box"><b>⚠️ 減量ペースが速い（週${weeklyRate.toFixed(2)}kg）</b><br>
+    週0.5kg以上のペースは筋肉も落ちやすい。以下を検討：<br>
+    ・食事を極端に減らしていないか確認<br>
+    ・タンパク質を意識して摂る（体重×1.5g目安）<br>
+    ・運動強度は現状維持でOK、食事を少し戻す<br>
+    <span style="font-size:.8rem;color:#64748b">※ 最初の1〜2週は水分が抜けるので速く見えることがあります</span></div>`;
+  } else if(weeklyRate>0.4){
+    // やや速い → 順調寄り
+    html=`<div class="tip"><b>🔥 いいペース（週${weeklyRate.toFixed(2)}kg減）</b><br>
+    目標より速いペース。この調子なら予定より早く達成できそう。<br>
+    ${currentPhase==='phase1'?'Phase 2のメニューに挑戦してみてもいいかも。':''}
+    ${currentPhase==='phase2'?'Phase 3のHIITを少し取り入れてみては。':''}
+    筋肉を維持するためにタンパク質を意識して。</div>`;
+  } else if(weeklyRate>=0.15){
+    // 順調
+    html=`<div class="tip"><b>✅ 順調（週${weeklyRate.toFixed(2)}kg減）</b><br>
+    理想的なペース。このまま続ければ目標達成できます。<br>
+    ${currentPhase==='phase1'?'Phase 1のメニューをしっかりこなしていきましょう。':''}
+    ${currentPhase==='phase2'?'体が変わり始める時期。鏡をチェック。':''}
+    ${currentPhase==='phase3'?'ラストスパート。でも無理は禁物。':''}
+    </div>`;
+  } else if(weeklyRate>=0){
+    // 遅い
+    html=`<div class="advice-box"><b>📉 ペースがゆっくり（週${weeklyRate.toFixed(2)}kg減）</b><br>
+    焦らなくてOK。以下を試してみて：<br>
+    ・飲酒回数を週1回減らす<br>
+    ・夜の炭水化物を半分にする<br>
+    ・散歩を1日15分追加<br>
+    ・ジャンクフードの頻度を確認（カレンダーで振り返り）</div>`;
+  } else {
+    // 増えてる
+    html=`<div class="advice-box"><b>⚠️ 体重が増加傾向（週${Math.abs(weeklyRate).toFixed(2)}kg増）</b><br>
+    まず落ち着いて。短期の増減は水分や食事タイミングの影響が大きい。<br>
+    ・1〜2週間の平均で見る<br>
+    ・飲酒・ジャンクフードの頻度をカレンダーで確認<br>
+    ・運動を週2回できているか確認<br>
+    ・それでも続くなら食事内容を見直す</div>`;
+  }
+
+  // 習慣分析
+  const recent14=days.slice(-14);
+  let alcCount=0,junkCount=0,wkCount=0,lightCount=0;
+  recent14.forEach(d=>{
+    const day=data.days[d];
+    if(day.habits.includes('alcohol'))alcCount++;
+    if(day.habits.includes('junk'))junkCount++;
+    if(day.menu)wkCount++;
+    if(day.habits.includes('light_dinner'))lightCount++;
+  });
+  if(recent14.length>=7){
+    let habitAdvice=[];
+    if(alcCount>4)habitAdvice.push('🍺 直近2週で飲酒'+alcCount+'回。1回減らすだけで効果あり');
+    if(junkCount>3)habitAdvice.push('🍔 ジャンク'+junkCount+'回。週2回以下を目指そう');
+    if(wkCount<3)habitAdvice.push('🏋️ 運動'+wkCount+'回。まず週2回を目標に');
+    if(lightCount<4)habitAdvice.push('🥗 夜軽め'+lightCount+'回。もう少し増やせると効果的');
+    if(habitAdvice.length>0){
+      html+=`<div class="tip" style="margin-top:8px"><b>📋 直近2週間の習慣分析</b><br>${habitAdvice.join('<br>')}</div>`;
+    }
+  }
+
+  box.innerHTML=html;
+}
+
+function getCurrentPhase(data){
+  const lw=latestWeight(data);
+  if(lw>80)return 'phase1';
+  if(lw>77)return 'phase2';
+  return 'phase3';
+}
+</script>
+
+<script>
+// ===== CHARTS =====
+function renderWtChart(data){
+  const ctx=document.getElementById('wtChart').getContext('2d');
+  if(wtC)wtC.destroy();
+  const ds=getDaySorted(data).filter(d=>data.days[d].weight!=null);
+  // 目標ライン
+  const tgtLabels=['04-06','05-06','06-06','07-06','08-06','09-06','10-30'];
+  const tgtVals=[82,81,80,78.5,77,76,75];
+
+  const datasets=[{
+    label:'目標ペース',data:tgtVals,
+    borderColor:'#818cf850',borderWidth:2,borderDash:[8,4],
+    pointRadius:3,pointBackgroundColor:'#818cf8',tension:.3,fill:false
+  }];
+  if(ds.length>0){
+    datasets.unshift({
+      label:'実績',data:ds.map(d=>data.days[d].weight),
+      borderColor:'#38bdf8',backgroundColor:'#38bdf820',borderWidth:2,
+      pointRadius:3,pointBackgroundColor:'#38bdf8',tension:.3,fill:true
+    });
+  }
+  wtC=new Chart(ctx,{type:'line',data:{labels:ds.length>0?ds.map(d=>d.slice(5)):tgtLabels,datasets},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:'#94a3b8'}}},
+      scales:{x:{ticks:{color:'#64748b',maxTicksLimit:10},grid:{color:'#33415530'}},
+        y:{min:73,max:84,ticks:{color:'#64748b',callback:v=>v+'kg'},grid:{color:'#33415530'}}}
+    }
+  });
+}
+
+function renderWsChart(data){
+  const ctx=document.getElementById('wsChart').getContext('2d');
+  if(wsC)wsC.destroy();
+  const ds=getDaySorted(data).filter(d=>data.days[d].waist!=null);
+  if(ds.length===0){
+    wsC=new Chart(ctx,{type:'line',data:{labels:[''],datasets:[{label:'腹囲',data:[],borderColor:'#f59e0b'}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{labels:{color:'#94a3b8'}},title:{display:true,text:'腹囲を記録すると表示されます',color:'#64748b'}},
+        scales:{x:{ticks:{color:'#64748b'},grid:{color:'#33415530'}},y:{min:80,max:96,ticks:{color:'#64748b'},grid:{color:'#33415530'}}}
+      }
+    });return;
+  }
+  wsC=new Chart(ctx,{type:'line',data:{labels:ds.map(d=>d.slice(5)),datasets:[{
+    label:'腹囲(cm)',data:ds.map(d=>data.days[d].waist),
+    borderColor:'#f59e0b',backgroundColor:'#f59e0b20',borderWidth:2,
+    pointRadius:3,pointBackgroundColor:'#f59e0b',tension:.3,fill:true
+  }]},options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{labels:{color:'#94a3b8'}}},
+    scales:{x:{ticks:{color:'#64748b',maxTicksLimit:10},grid:{color:'#33415530'}},
+      y:{ticks:{color:'#64748b',callback:v=>v+'cm'},grid:{color:'#33415530'}}}
+  }});
+}
+
+function renderHabitChart(data){
+  const ctx=document.getElementById('habitChart').getContext('2d');
+  if(hbC)hbC.destroy();
+  // 週ごとの良い習慣スコア vs 悪い習慣スコア
+  const weeks={};
+  for(const[date,d] of Object.entries(data.days)){
+    const w=getWeekKey(date);
+    if(!weeks[w])weeks[w]={good:0,bad:0};
+    const h=d.habits||[];
+    if(h.includes('workout')||d.menu)weeks[w].good++;
+    if(h.includes('light_dinner'))weeks[w].good++;
+    if(h.includes('water'))weeks[w].good++;
+    if(h.includes('sleep'))weeks[w].good++;
+    if(h.includes('alcohol'))weeks[w].bad++;
+    if(h.includes('junk'))weeks[w].bad++;
+  }
+  const wks=Object.keys(weeks).sort();
+  if(wks.length===0){
+    hbC=new Chart(ctx,{type:'bar',data:{labels:[''],datasets:[{label:'良い習慣',data:[],backgroundColor:'#22c55e50'}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{title:{display:true,text:'データを記録すると表示されます',color:'#64748b'},legend:{labels:{color:'#94a3b8'}}},
+        scales:{x:{ticks:{color:'#64748b'},grid:{color:'#33415530'}},y:{ticks:{color:'#64748b'},grid:{color:'#33415530'}}}}
+    });return;
+  }
+  hbC=new Chart(ctx,{type:'bar',data:{labels:wks.map(w=>w.slice(5)),datasets:[
+    {label:'良い習慣',data:wks.map(w=>weeks[w].good),backgroundColor:'#22c55e60',borderRadius:4},
+    {label:'悪い習慣',data:wks.map(w=>-weeks[w].bad),backgroundColor:'#ef444460',borderRadius:4}
+  ]},options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{labels:{color:'#94a3b8'}}},
+    scales:{x:{stacked:true,ticks:{color:'#64748b'},grid:{color:'#33415530'}},
+      y:{stacked:true,ticks:{color:'#64748b'},grid:{color:'#33415530'}}}
+  }});
+}
+</script>
+
+<script>
+// ===== CALENDAR =====
+function calMove(dir){calMonth+=dir;if(calMonth>11){calMonth=0;calYear++;}if(calMonth<0){calMonth=11;calYear--;}renderCal();renderMonthSummary();}
+
+function renderCal(){
+  const data=ld();
+  const title=document.getElementById('calTitle');
+  title.textContent=calYear+'年'+(calMonth+1)+'月';
+  const grid=document.getElementById('calGrid');
+  const today=new Date().toISOString().split('T')[0];
+
+  // Header
+  let html='';
+  ['月','火','水','木','金','土','日'].forEach(d=>{html+=`<div class="cal-hd">${d}</div>`;});
+
+  const firstDay=new Date(calYear,calMonth,1);
+  let startDow=(firstDay.getDay()+6)%7; // Mon=0
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+
+  // Previous month padding
+  for(let i=0;i<startDow;i++){html+=`<div class="cal-cell outside"></div>`;}
+
+  for(let d=1;d<=daysInMonth;d++){
+    const ds=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const isToday=ds===today;
+    const inRange=ds>=START_DATE&&ds<=END_DATE;
+    const dayData=data.days[ds];
+    let icons='';
+    let wtTag='';
+    if(dayData){
+      const h=dayData.habits||[];
+      if(dayData.menu)icons+='<span>🏋️</span>';
+      if(h.includes('light_dinner'))icons+='<span>🥗</span>';
+      if(h.includes('alcohol'))icons+='<span>🍺</span>';
+      if(h.includes('junk'))icons+='<span>🍔</span>';
+      if(h.includes('water'))icons+='<span>💧</span>';
+      if(h.includes('sleep'))icons+='<span>😴</span>';
+      if(dayData.weight)wtTag=`<div class="weight-tag">${dayData.weight}kg</div>`;
+    }
+    const cls='cal-cell'+(isToday?' today':'')+(inRange?'':' outside');
+    html+=`<div class="${cls}" onclick="showCalDetail('${ds}')">
+      <div class="day-num">${d}</div>
+      <div class="icons">${icons}</div>
+      ${wtTag}
+    </div>`;
+  }
+  grid.innerHTML=html;
+}
+
+function showCalDetail(ds){
+  const data=ld();
+  const detail=document.getElementById('calDetail');
+  const title=document.getElementById('calDetailTitle');
+  const body=document.getElementById('calDetailBody');
+  const dayData=data.days[ds];
+
+  title.textContent='📋 '+ds+' の記録';
+  if(!dayData){
+    body.innerHTML='<p style="color:#64748b">この日の記録はありません</p>';
+    detail.style.display='block';
+    return;
+  }
+
+  let html='';
+  if(dayData.weight)html+=`<p>⚖️ 体重: <b>${dayData.weight}kg</b></p>`;
+  if(dayData.waist)html+=`<p>📏 腹囲: <b>${dayData.waist}cm</b></p>`;
+  if(dayData.menu)html+=`<p>🏋️ メニュー: <b>${dayData.menu} (${MENU_NAMES[dayData.menu]||dayData.menu})</b>${dayData.minutes?' — '+dayData.minutes+'分':''}</p>`;
+
+  const h=dayData.habits||[];
+  if(h.length>0){
+    html+='<p style="margin-top:6px">習慣: ';
+    h.forEach(k=>{html+=HABIT_ICONS[k]+' ';});
+    html+='</p>';
+    // 良い/悪い判定
+    const good=h.filter(k=>['workout','light_dinner','water','sleep'].includes(k));
+    const bad=h.filter(k=>['alcohol','junk'].includes(k));
+    if(good.length>0)html+=`<p style="color:#22c55e;font-size:.85rem">✅ 良い習慣: ${good.length}個</p>`;
+    if(bad.length>0)html+=`<p style="color:#ef4444;font-size:.85rem">⚠️ 注意: ${bad.length}個</p>`;
+  }
+  if(dayData.note)html+=`<p style="color:#94a3b8;font-size:.85rem;margin-top:6px">📝 ${dayData.note}</p>`;
+
+  // 削除ボタン
+  html+=`<div style="margin-top:12px"><button class="btn btn-s btn-d" onclick="deleteDay('${ds}')">この日の記録を削除</button></div>`;
+
+  body.innerHTML=html;
+  detail.style.display='block';
+}
+
+function deleteDay(ds){
+  if(!confirm(ds+' の記録を削除しますか？'))return;
+  const data=ld();
+  delete data.days[ds];
+  sv(data);
+  refreshAll();
+  renderCal();
+  renderMonthSummary();
+  document.getElementById('calDetail').style.display='none';
+}
+
+function renderMonthSummary(){
+  const data=ld();
+  const container=document.getElementById('monthSummary');
+  const prefix=calYear+'-'+String(calMonth+1).padStart(2,'0');
+  const monthDays=Object.keys(data.days).filter(d=>d.startsWith(prefix));
+
+  if(monthDays.length===0){
+    container.innerHTML='<p style="color:#64748b;font-size:.85rem">この月の記録はありません</p>';
+    return;
+  }
+
+  let wkCount=0,alcCount=0,junkCount=0,lightCount=0,waterCount=0,sleepCount=0;
+  let weights=[];
+  monthDays.forEach(d=>{
+    const day=data.days[d];
+    if(day.menu)wkCount++;
+    const h=day.habits||[];
+    if(h.includes('alcohol'))alcCount++;
+    if(h.includes('junk'))junkCount++;
+    if(h.includes('light_dinner'))lightCount++;
+    if(h.includes('water'))waterCount++;
+    if(h.includes('sleep'))sleepCount++;
+    if(day.weight)weights.push(day.weight);
+  });
+
+  let wtChange='';
+  if(weights.length>=2){
+    const diff=weights[weights.length-1]-weights[0];
+    const color=diff<=0?'#22c55e':'#ef4444';
+    wtChange=`<span style="color:${color}">${diff>0?'+':''}${diff.toFixed(1)}kg</span>`;
+  }
+
+  container.innerHTML=`
+    <div class="sg">
+      <div class="sc"><div class="sv">${wkCount}</div><div class="sl">運動回数</div></div>
+      <div class="sc"><div class="sv" style="color:#ef4444">${alcCount}</div><div class="sl">飲酒日</div></div>
+      <div class="sc"><div class="sv" style="color:#ef4444">${junkCount}</div><div class="sl">ジャンク日</div></div>
+      <div class="sc"><div class="sv" style="color:#22c55e">${lightCount}</div><div class="sl">夜軽め</div></div>
+      <div class="sc"><div class="sv" style="color:#22c55e">${waterCount}</div><div class="sl">水2L</div></div>
+      <div class="sc"><div class="sv">${wtChange||'-'}</div><div class="sl">体重変化</div></div>
+    </div>
+  `;
+}
+</script>
+
+<script>
+// ===== LOG TABLES =====
+function showLog(tab){
+  ['body','habit','workout'].forEach(t=>{
+    const ids={body:'logBody',habit:'logHabit',workout:'logWk'};
+    const btns={body:'ltBody',habit:'ltHabit',workout:'ltWk'};
+    document.getElementById(ids[t]).style.display=t===tab?'block':'none';
+    const b=document.getElementById(btns[t]);
+    if(t===tab){b.className='btn btn-s btn-p';b.style.cssText='';}
+    else{b.className='btn btn-s btn-g';b.style.cssText='';}
+  });
+}
+
+function renderLogBody(data){
+  const c=document.getElementById('logBody');
+  const ds=getDaySorted(data).filter(d=>data.days[d].weight||data.days[d].waist).reverse();
+  if(ds.length===0){c.innerHTML='<p style="color:#64748b;font-size:.85rem">記録なし</p>';return;}
+  let html='<table class="tbl"><tr><th>日付</th><th>体重</th><th>腹囲</th><th>前回比</th></tr>';
+  ds.forEach((d,i)=>{
+    const day=data.days[d];
+    const prev=ds[i+1]?data.days[ds[i+1]]:null;
+    let diff='';
+    if(prev&&day.weight&&prev.weight){
+      const df=day.weight-prev.weight;
+      diff=`<span style="color:${df<=0?'#22c55e':'#ef4444'}">${df>0?'+':''}${df.toFixed(1)}</span>`;
+    }
+    html+=`<tr><td>${d}</td><td>${day.weight?day.weight.toFixed(1)+'kg':'-'}</td><td>${day.waist?day.waist.toFixed(1)+'cm':'-'}</td><td>${diff}</td></tr>`;
+  });
+  c.innerHTML=html+'</table>';
+}
+
+function renderLogHabit(data){
+  const c=document.getElementById('logHabit');
+  const ds=getDaySorted(data).filter(d=>(data.days[d].habits||[]).length>0).reverse();
+  if(ds.length===0){c.innerHTML='<p style="color:#64748b;font-size:.85rem">記録なし</p>';return;}
+  let html='<table class="tbl"><tr><th>日付</th><th>習慣</th></tr>';
+  ds.forEach(d=>{
+    const h=data.days[d].habits||[];
+    html+=`<tr><td>${d}</td><td>${h.map(k=>HABIT_ICONS[k]).join(' ')}</td></tr>`;
+  });
+  c.innerHTML=html+'</table>';
+}
+
+function renderLogWk(data){
+  const c=document.getElementById('logWk');
+  const ds=getDaySorted(data).filter(d=>data.days[d].menu).reverse();
+  if(ds.length===0){c.innerHTML='<p style="color:#64748b;font-size:.85rem">記録なし</p>';return;}
+  let html='<table class="tbl"><tr><th>日付</th><th>メニュー</th><th>時間</th><th>メモ</th></tr>';
+  ds.forEach(d=>{
+    const day=data.days[d];
+    html+=`<tr><td>${d}</td><td>${day.menu}(${MENU_NAMES[day.menu]||''})</td><td>${day.minutes?day.minutes+'分':'-'}</td><td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${day.note||'-'}</td></tr>`;
+  });
+  c.innerHTML=html+'</table>';
+}
+
+// ===== EXPORT / IMPORT / CLEAR =====
+function exportData(){
+  const data=ld();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='fitness_'+new Date().toISOString().split('T')[0]+'.json';
+  a.click();URL.revokeObjectURL(url);
+}
+function importData(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const imp=JSON.parse(e.target.result);
+      if(!imp.days){alert('無効なデータ形式');return;}
+      if(!confirm('現在のデータを上書きしますか？'))return;
+      sv(imp);refreshAll();
+      if(document.getElementById('tab-calendar').classList.contains('on')){renderCal();renderMonthSummary();}
+      alert('読み込み完了');
+    }catch{alert('読み込み失敗');}
+  };
+  reader.readAsText(file);event.target.value='';
+}
+function clearAll(){
+  if(!confirm('全データを削除しますか？'))return;
+  if(!confirm('本当に削除しますか？（最終確認）'))return;
+  localStorage.removeItem(SK);refreshAll();
+  if(document.getElementById('tab-calendar').classList.contains('on')){renderCal();renderMonthSummary();}
+}
+</script>
+
+<footer>
+  <p>6ヶ月減量プログラム — 2026/04/06〜2026/10/30</p>
+  <p style="margin-top:4px">データはブラウザのlocalStorageに保存（サーバー送信なし）</p>
+</footer>
+</body>
+</html>
